@@ -56,3 +56,13 @@ pip install -r requirements.txt
 python init_db.py
 python seed.py
 python -m uvicorn main:app --reload
+
+Design Notes
+One workouts table handles both strength and speed sessions via optional columns (weight_lbs vs time_seconds), instead of splitting into two tables.
+Seed scripts are idempotent — safe to run repeatedly without duplicating data.
+The plan calculator knows direction matters: strength goals use MAX weight, speed goals use MIN time.
+Roadmap
+Edit/update workouts (PUT)
+User accounts
+PostgreSQL for persistent hosted data
+Built by Derrick Johnson —
