@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athlete Training Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Athlete Training Dashboard</h1>
+    <p>Log workouts, chase PRs, hit your targets.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Personal Records</h2>
+      <div id="prs" class="pr-grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Goals & Plan</h2>
+      <div id="goals"></div>
+    </section>
+
+    <section class="card">
+      <h2>Log a Workout</h2>
+      <form id="workout-form">
+        <label>Exercise
+          <select id="exercise-select" required></select>
+        </label>
+        <label>Date
+          <input type="date" id="date-input" required>
+        </label>
+        <label>Sets
+          <input type="number" id="sets-input" min="1">
+        </label>
+        <label>Reps
+          <input type="number" id="reps-input" min="1">
+        </label>
+        <label>Weight (lbs)
+          <input type="number" id="weight-input" step="0.5" min="0">
+        </label>
+        <label>Time (seconds)
+          <input type="number" id="time-input" step="0.01" min="0">
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="test-input"> Test day / max attempt
+        </label>
+        <button type="submit">Log Workout</button>
+      </form>
+      <p id="form-message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Progress</h2>
+      <label>Exercise
+        <select id="chart-select"></select>
+      </label>
+      <canvas id="chart" width="700" height="280"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Recent Workouts</h2>
+      <div id="workouts"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

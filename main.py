@@ -1,5 +1,9 @@
 import sqlite3
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+
 app = FastAPI(title="Athlete Training Dashboard")
 
 def get_db():
@@ -146,3 +150,9 @@ def list_goals():
 
     conn.close()
     return results
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+@app.get("/dashboard")
+def dashboard():
+    return FileResponse("static/index.html")
