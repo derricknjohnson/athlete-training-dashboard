@@ -6,6 +6,12 @@ target date. Built by a former college running back who wanted speed
 work (40-yard dash, sled pulls) and strength work (bench, squat) in
 one place, with test days tracked separately from training days.
 
+**Live demo:** https://athlete-training-dashboard.onrender.com
+(free tier — first load may take ~a minute to wake up)
+
+![Athlete Training Dashboard](docs/screenshot-dashboard.png)
+![Progress chart](docs/screenshot-chart.png)
+
 ## Features
 
 - **Workout logging** — strength (sets/reps/weight) and speed
