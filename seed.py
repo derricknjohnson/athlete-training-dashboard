@@ -54,4 +54,16 @@ cur.execute("""SELECT w.date, e.name, w.sets, w.reps, w.weight_lbs, w.time_secon
 for row in cur.fetchall():
     print(row)
 
+cur.execute("SELECT COUNT(*) FROM goals")
+if cur.fetchone()[0] == 0:
+    cur.executemany(
+        "INSERT INTO goals (exercise_id, target_value, target_date, created_at) "
+        "VALUES (?, ?, ?, date('now'))",
+        [
+            (1, 315, "2027-03-01"),
+            (5, 4.45, "2027-03-01"),
+        ],
+    )
+    conn.commit()
+    print("Sample goals added")
 conn.close()

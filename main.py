@@ -13,7 +13,7 @@ def get_db():
 
 @app.get("/")
 def home():
-    return {"message": "Athlete Training Dashboard API is running"}
+    return FileResponse("static/index.html")
 
 @app.get("/api/exercises")
 def list_exercises():
